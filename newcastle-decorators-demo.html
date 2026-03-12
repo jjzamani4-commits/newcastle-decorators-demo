@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Newcastle Decorators — Professional Painting & Decorating</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black:   #0c0c0c;
+      --dark:    #141414;
+      --card:    #1c1c1c;
+      --red:     #c0392b;
+      --red2:    #e74c3c;
+      --white:   #f5f5f5;
+      --muted:   #888;
+      --border:  rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(192,57,43,0.4); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* ── PROGRESS ── */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--red); z-index: 999; width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.4s, padding 0.3s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(12,12,12,0.97);
+      backdrop-filter: blur(20px);
+      padding: 1rem 6%;
+      border-color: var(--border);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--white);
+      background: var(--red); padding: 0.65rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--red2); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1600&q=90') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(12,12,12,0.97) 45%, rgba(12,12,12,0.6) 70%, rgba(12,12,12,0.3) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 6%; max-width: 680px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fade-up 0.7s 0.3s forwards;
+    }
+    .hero-tag::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 900; line-height: 0.95;
+      text-transform: uppercase; letter-spacing: 0.02em;
+      opacity: 0; animation: fade-up 0.8s 0.5s forwards;
+    }
+    h1 span { color: var(--red); display: block; }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--muted); max-width: 460px;
+      margin-top: 1.5rem;
+      opacity: 0; animation: fade-up 0.7s 0.7s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      opacity: 0; animation: fade-up 0.7s 0.9s forwards;
+    }
+    .btn-red {
+      background: var(--red); color: var(--white);
+      padding: 0.9rem 2.2rem; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; font-weight: 600;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-red:hover {
+      background: var(--red2); transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(192,57,43,0.4);
+    }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+      padding: 0.9rem 2.2rem; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      padding-top: 2.5rem; border-top: 1px solid var(--border);
+      opacity: 0; animation: fade-up 0.7s 1.1s forwards;
+    }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--white); line-height: 1;
+    }
+    .stat-num span { color: var(--red); }
+    .stat-lbl { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--red);
+      padding: 1rem 6%;
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+    }
+    .trust-item {
+      font-size: 0.68rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--white);
+      font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 8rem 6%; }
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--red);
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 900; text-transform: uppercase;
+      line-height: 1; letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    h2 span { color: var(--red); }
+    .section-max { max-width: 1200px; margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--dark); }
+    .services-head { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .services-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .svc {
+      background: var(--card); padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .svc::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--red);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .svc:hover { background: #222; }
+    .svc:hover::before { transform: scaleX(1); }
+    .svc-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; transition: transform 0.3s; }
+    .svc:hover .svc-icon { transform: scale(1.15); }
+    .svc-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      color: rgba(192,57,43,0.4); margin-bottom: 0.8rem;
+    }
+    .svc h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--white); margin-bottom: 0.8rem;
+    }
+    .svc p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--black); }
+    .projects-head { margin-bottom: 3.5rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 320px 220px;
+      gap: 4px;
+    }
+    .proj {
+      overflow: hidden; position: relative;
+      background: var(--card);
+    }
+    .proj:first-child { grid-row: span 2; }
+    .proj-img {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+    .proj:hover .proj-img { transform: scale(1.06); }
+    .proj-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(12,12,12,0.9) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 1.5rem;
+    }
+    .proj:hover .proj-overlay { opacity: 1; }
+    .proj-tag {
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+    .proj-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      text-transform: uppercase; color: var(--white);
+    }
+
+    /* ── WHY ── */
+    #why { background: var(--dark); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .why-img-wrap { position: relative; }
+    .why-img {
+      width: 100%; aspect-ratio: 4/5;
+      background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=85') center/cover no-repeat;
+    }
+    .why-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--red); padding: 1.5rem 2rem;
+      text-align: center;
+    }
+    .why-badge-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3rem; font-weight: 900; color: var(--white); line-height: 1;
+    }
+    .why-badge-lbl { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-top: 0.2rem; }
+    .why-content { }
+    .why-list { display: flex; flex-direction: column; gap: 0; margin-top: 2.5rem; }
+    .why-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.5rem 0; border-bottom: 1px solid var(--border);
+      transition: padding-left 0.3s;
+      cursor: default;
+    }
+    .why-item:hover { padding-left: 0.8rem; }
+    .why-arrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem; color: var(--red); flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .why-body h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--white); margin-bottom: 0.3rem;
+    }
+    .why-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--black); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 3.5rem; }
+    .testi {
+      background: var(--card); padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .testi:hover { background: #222; }
+    .testi-mark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem; font-weight: 900;
+      color: var(--red); line-height: 1; opacity: 0.4;
+      margin-bottom: 1rem;
+    }
+    .testi-text { font-size: 0.9rem; line-height: 1.8; color: var(--white); font-style: italic; }
+    .testi-author {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-top: 1.5rem; padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      background: var(--red);
+      display: grid; place-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .testi-role { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── QUOTE CTA ── */
+    #quote {
+      background: var(--red);
+      padding: 6rem 6%;
+      position: relative; overflow: hidden;
+    }
+    #quote::before {
+      content: 'QUOTE';
+      position: absolute; right: 5%; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18rem; font-weight: 900;
+      color: rgba(0,0,0,0.1); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .quote-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    #quote h2 { color: var(--white); font-size: clamp(2.5rem, 5vw, 5rem); }
+    .quote-sub { color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.7; margin-top: 1rem; }
+    .quote-actions { display: flex; flex-direction: column; gap: 1rem; align-items: center; flex-shrink: 0; }
+    .btn-white {
+      background: var(--white); color: var(--red);
+      padding: 1rem 2.5rem; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; text-decoration: none; white-space: nowrap;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-white:hover { background: #eee; transform: translateY(-2px); }
+    .quote-phone {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 3rem 6%;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.82rem; line-height: 1.8; margin-top: 0.8rem; max-width: 280px; }
+    .footer-col h5 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--white); margin-bottom: 1.2rem;
+    }
+    .footer-col { display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a { color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.25s; }
+    .footer-col a:hover { color: var(--red); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom span { color: var(--muted); font-size: 0.75rem; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    @keyframes fade-up { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .projects-grid .proj:first-child { grid-row: span 1; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-img-wrap { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .quote-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .services-head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Newcastle<span>Decorators</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#quote" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Newcastle upon Tyne — Est. 1990s</div>
+    <h1>
+      Professional<br>
+      <span>Decorators</span><br>
+      You Can Trust
+    </h1>
+    <p class="hero-sub">
+      Commercial, industrial, domestic and specialist decorating contractors 
+      serving Newcastle and the North East. Quality finishes. Honest pricing. Guaranteed work.
+    </p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-red">Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-lbl">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-lbl">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">✓ Fully Insured</div>
+  <div class="trust-item">✓ Free Estimates</div>
+  <div class="trust-item">✓ Thermoguard Accredited</div>
+  <div class="trust-item">✓ Commercial & Domestic</div>
+  <div class="trust-item">✓ North East Based</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-max">
+    <div class="services-head reveal">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2>Every Job<br><span>Done Right</span></h2>
+      </div>
+      <p class="services-sub">From a single room to a full industrial facility — we bring the same level of craft, care and professionalism to every project we take on.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc">
+        <span class="svc-icon">🏢</span>
+        <div class="svc-num">01</div>
+        <h3>Commercial</h3>
+        <p>Offices, retail units, hotels and commercial premises. Minimal disruption, maximum quality finish.</p>
+      </div>
+      <div class="svc">
+        <span class="svc-icon">🏭</span>
+        <div class="svc-num">02</div>
+        <h3>Industrial</h3>
+        <p>Warehouses, factories and industrial facilities. Durable coatings built for tough environments.</p>
+      </div>
+      <div class="svc">
+        <span class="svc-icon">🏠</span>
+        <div class="svc-num">03</div>
+        <h3>Domestic</h3>
+        <p>Homes and residential properties. Interior and exterior painting with meticulous attention to detail.</p>
+      </div>
+      <div class="svc">
+        <span class="svc-icon">🏰</span>
+        <div class="svc-num">04</div>
+        <h3>Specialist</h3>
+        <p>Heritage buildings, fire protection, and specialist coatings. Including landmark projects like the Castle Keep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-max">
+    <div class="projects-head reveal">
+      <div class="section-label">Our Work</div>
+      <h2>Projects That <span>Speak</span> For Themselves</h2>
+    </div>
+    <div class="projects-grid reveal">
+      <div class="proj">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=900&q=85')"></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Specialist</div>
+          <div class="proj-name">Newcastle Castle Keep Restoration</div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=85')"></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Commercial</div>
+          <div class="proj-name">City Centre Office Block</div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85')"></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Domestic</div>
+          <div class="proj-name">Period Property Renovation</div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=85')"></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Industrial</div>
+          <div class="proj-name">Warehouse Facility</div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=85')"></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Domestic</div>
+          <div class="proj-name">Residential Interior</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-max">
+    <div class="why-grid">
+      <div class="why-img-wrap reveal-left">
+        <div class="why-img"></div>
+        <div class="why-badge">
+          <div class="why-badge-num">30+</div>
+          <div class="why-badge-lbl">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Why Choose Us</div>
+        <h2>Craft You Can<br><span>Count On</span></h2>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-arrow">→</div>
+            <div class="why-body">
+              <h4>Decades of Experience</h4>
+              <p>Over 30 years serving Newcastle and the North East — from homes to heritage landmarks.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-arrow">→</div>
+            <div class="why-body">
+              <h4>Thermoguard Accredited</h4>
+              <p>Certified users of specialist fire-resistant and protective coating systems for industrial use.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-arrow">→</div>
+            <div class="why-body">
+              <h4>Free Consultations & Quotes</h4>
+              <p>We visit your site, assess the job, and give you a detailed honest quote — no obligation.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-arrow">→</div>
+            <div class="why-body">
+              <h4>Fully Insured & Professional</h4>
+              <p>Every job is covered. We work cleanly, professionally, and leave your space spotless.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-max">
+    <div class="reveal">
+      <div class="section-label">Client Reviews</div>
+      <h2>What Our <span>Clients</span> Say</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">Absolutely outstanding work on our office building. Clean, professional, and completed on time. The team were courteous and the finish is immaculate.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JH</div>
+          <div>
+            <div class="testi-name">James Harrison</div>
+            <div class="testi-role">Commercial Client, Newcastle</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">They transformed our Victorian terrace. Attention to detail was second to none — you can tell these are craftsmen who genuinely take pride in their work.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div>
+            <div class="testi-name">Sarah Mitchell</div>
+            <div class="testi-role">Domestic Client, Gosforth</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">Used Newcastle Decorators for our warehouse repaint. Massive job done efficiently and safely. Will be using them again for our second site without question.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RT</div>
+          <div>
+            <div class="testi-name">Robert Taylor</div>
+            <div class="testi-role">Industrial Client, Gateshead</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE CTA -->
+<section id="quote">
+  <div class="quote-inner">
+    <div>
+      <h2>Ready to Get<br>Started?</h2>
+      <p class="quote-sub">Contact us today for a free, no-obligation quote. We'll visit your site and give you an honest assessment within 48 hours.</p>
+    </div>
+    <div class="quote-actions">
+      <a href="mailto:dave@newcastledecorators.co.uk" class="btn-white">Email Us Today</a>
+      <a href="tel:01912462942" class="quote-phone">📞 0191 246 2942</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Newcastle<span style="color:var(--red)">Decorators</span></div>
+      <p>Professional painting and decorating contractors serving Newcastle upon Tyne and the wider North East since the 1990s.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#">Commercial</a>
+      <a href="#">Industrial</a>
+      <a href="#">Domestic</a>
+      <a href="#">Specialist</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Us</a>
+      <a href="#">Our Projects</a>
+      <a href="#">Affiliations</a>
+      <a href="#">Code of Practice</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="tel:01912462942">📞 0191 246 2942</a>
+      <a href="mailto:dave@newcastledecorators.co.uk">✉ dave@newcastledecorators.co.uk</a>
+      <a href="#">📍 28 Budleigh Road, NE3 3TP</a>
+      <a href="#">⏰ Mon–Fri, 8am–6pm</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Newcastle Decorators. All rights reserved.</span>
+    <span>28 Budleigh Road, North Kenton, Newcastle upon Tyne, NE3 3TP</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress').style.width = p + '%';
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
